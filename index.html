@@ -120,6 +120,8 @@ section { display: grid; gap: 28px; }
 .sec-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
 
 .intro-video { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.intro-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; pointer-events: none; transition: opacity .4s; }
+.intro-video.started .intro-poster { opacity: 0; }
 .sound-btn {
   position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 14px; border-radius: 99px; border: 0; cursor: pointer;
@@ -278,6 +280,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
     <div class="sec-head"><h2 id="intro-h">Meet Mark</h2><span class="label" id="intro-len"></span></div>
     <div class="intro-video">
       <video id="intro-video" controls muted playsinline preload="metadata" aria-label="Video introduction"></video>
+      <img class="intro-poster" id="intro-poster" alt="" hidden>
       <button class="sound-btn" id="sound-btn" type="button" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
         Tap for sound
@@ -361,7 +364,14 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
   if (S.introVideo && S.introVideo.file) {
     $("intro").hidden = false;
     $("intro-video").src = S.introVideo.file;
-    if (S.introVideo.poster) $("intro-video").poster = S.introVideo.poster;
+    if (S.introVideo.poster) {
+      $("intro-video").poster = S.introVideo.poster;
+      $("intro-poster").src = S.introVideo.poster;
+      $("intro-poster").hidden = false;
+    }
+    var markStarted = function () { $("intro-video").parentNode.classList.add("started"); };
+    $("intro-video").addEventListener("playing", markStarted);
+    $("intro-video").parentNode.addEventListener("pointerdown", markStarted);
     $("intro-len").textContent = S.introVideo.length ? "Video · " + S.introVideo.length : "Video";
 
     /* Auto-play when scrolled into view, pause when scrolled away (like social media feeds) */
