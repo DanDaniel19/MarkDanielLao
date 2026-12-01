@@ -215,6 +215,10 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
   .art-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact { padding: 22px; }
   .brand span { display: none; }
+  /* Lighter menu bar on phones: no blur effect, which can make scrolling choppy */
+  .nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .links { position: relative; }
+  .dot { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -433,6 +437,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0 }); });
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".links a"));
+  var linkBar = $("links");
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -440,7 +445,11 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
         navLinks.forEach(function (a) {
           var on = a.getAttribute("href") === "#" + en.target.id;
           a.classList.toggle("active", on);
-          if (on && a.scrollIntoView && window.innerWidth < 760) a.scrollIntoView({ block: "nearest", inline: "center" });
+          // Slide the menu sideways only (never moves the page up or down)
+          if (on && linkBar.scrollWidth > linkBar.clientWidth) {
+            var target = a.offsetLeft - (linkBar.clientWidth - a.offsetWidth) / 2;
+            linkBar.scrollTo({ left: Math.max(0, target), behavior: "auto" });
+          }
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
