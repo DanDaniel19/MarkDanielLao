@@ -120,16 +120,19 @@ section { display: grid; gap: 28px; }
 .sec-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
 
 .intro-video { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
-.intro-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; pointer-events: none; transition: opacity .4s; }
-.intro-video.started .intro-poster { opacity: 0; }
-.sound-btn {
-  position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 14px; border-radius: 99px; border: 0; cursor: pointer;
-  background: rgba(6, 12, 26, .78); color: #fff; font: 500 14px var(--sans);
-  transition: opacity .3s, transform .2s;
+.intro-cover {
+  position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; cursor: pointer; background: #000;
+  display: grid; place-items: center;
 }
-.sound-btn:hover { transform: scale(1.04); }
-.sound-btn svg { width: 16px; height: 16px; }
+.intro-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.intro-cover .big-play {
+  position: relative; width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, .94);
+  display: grid; place-items: center; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); transition: transform .25s;
+}
+.intro-cover .big-play::after { content: ""; border-left: 22px solid #1d5fd1; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+.intro-cover:hover .big-play { transform: scale(1.08); }
+.intro-cover .cover-label { position: absolute; left: 16px; bottom: 14px; color: #fff; font: 500 14px var(--sans); background: rgba(6, 12, 26, .72); padding: 6px 12px; border-radius: 99px; }
+@media (max-width: 760px) { .intro-cover .big-play { width: 60px; height: 60px; } }
 .intro-video video { width: 100%; height: 100%; display: block; object-fit: contain; }
 
 .focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -279,11 +282,11 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
   <section id="intro" class="reveal" aria-labelledby="intro-h" hidden>
     <div class="sec-head"><h2 id="intro-h">Meet Mark</h2><span class="label" id="intro-len"></span></div>
     <div class="intro-video">
-      <video id="intro-video" controls muted playsinline preload="metadata" aria-label="Video introduction"></video>
-      <img class="intro-poster" id="intro-poster" alt="" hidden>
-      <button class="sound-btn" id="sound-btn" type="button" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
-        Tap for sound
+      <video id="intro-video" playsinline preload="none" aria-label="Video introduction"></video>
+      <button class="intro-cover" id="intro-cover" type="button" aria-label="Play video introduction">
+        <img id="intro-poster" alt="" hidden>
+        <span class="big-play" aria-hidden="true"></span>
+        <span class="cover-label" id="cover-label">Watch my intro</span>
       </button>
     </div>
   </section>
@@ -369,42 +372,17 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
       $("intro-poster").src = S.introVideo.poster;
       $("intro-poster").hidden = false;
     }
-    var markStarted = function () { $("intro-video").parentNode.classList.add("started"); };
-    $("intro-video").addEventListener("playing", markStarted);
-    $("intro-video").parentNode.addEventListener("pointerdown", markStarted);
     $("intro-len").textContent = S.introVideo.length ? "Video · " + S.introVideo.length : "Video";
+    if (S.introVideo.length) $("cover-label").textContent = "Watch my intro · " + S.introVideo.length;
 
-    /* Auto-play when scrolled into view, pause when scrolled away (like social media feeds) */
-    var vid = $("intro-video"), soundBtn = $("sound-btn");
-    var userPaused = false, autoAction = false;
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    vid.muted = true;
-    vid.addEventListener("pause", function () { if (!autoAction && !vid.ended) userPaused = true; autoAction = false; });
-    vid.addEventListener("play", function () { if (!autoAction) userPaused = false; autoAction = false; });
-    vid.addEventListener("volumechange", function () { soundBtn.hidden = !vid.muted; });
-    soundBtn.addEventListener("click", function () {
-      vid.muted = false; vid.volume = 1;
-      if (vid.paused) vid.play();
-      soundBtn.hidden = true;
+    /* Plays only when the visitor taps or clicks it */
+    $("intro-cover").addEventListener("click", function () {
+      var vid = $("intro-video");
+      vid.controls = true;
+      $("intro-cover").hidden = true;
+      vid.play();
+      vid.focus();
     });
-    if ("IntersectionObserver" in window && !reduce) {
-      soundBtn.hidden = false;
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.intersectionRatio >= 0.6) {
-            if (vid.paused && !userPaused && !vid.ended) {
-              autoAction = true;
-              var pr = vid.play();
-              if (pr && pr.catch) pr.catch(function () { autoAction = false; });
-            }
-          } else if (!vid.paused) {
-            autoAction = true; vid.pause();
-          }
-        });
-      }, { threshold: [0, 0.6] }).observe(vid);
-    } else {
-      vid.muted = false;
-    }
   } else {
     var introLink = document.querySelector('.links a[href="#intro"]');
     if (introLink) introLink.parentNode.remove();
