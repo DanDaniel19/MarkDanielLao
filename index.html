@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mark Daniel Lao</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column; a console-style status panel in the hero, then timeline, skill groups, contact. */
+:root {
+  --bg: #f3f6f6;
+  --surface: #ffffff;
+  --fg: #14232a;
+  --muted: #56686f;
+  --line: #d6e0e1;
+  --accent: #0b7a75;
+  --accent-soft: #e0f0ee;
+  --ok: #1f9d55;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1719; --surface: #152225; --fg: #e3eced; --muted: #93a7ab;
+    --line: #26393d; --accent: #4cc9bf; --accent-soft: #173a3a; --ok: #4ade80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1719; --surface: #152225; --fg: #e3eced; --muted: #93a7ab;
+  --line: #26393d; --accent: #4cc9bf; --accent-soft: #173a3a; --ok: #4ade80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 56px 72px; display: grid; gap: 72px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+.hero .role { font-size: 20px; color: var(--accent); font-weight: 500; margin-top: 12px; }
+.hero .summary { margin-top: 20px; color: var(--muted); max-width: 56ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+  border-radius: 8px; font: 500 15px var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+.console {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  font-family: var(--mono); font-size: 13px; overflow: hidden;
+}
+.console-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+.console dl { margin: 0; padding: 6px 14px 12px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.console dt { color: var(--muted); }
+.console dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Sections */
+section { display: grid; gap: 28px; }
+.sec-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.sec-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+
+/* Focus areas */
+.focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.focus article { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.focus h3 { font-size: 17px; font-weight: 600; }
+.focus p { color: var(--muted); font-size: 15px; }
+.focus .tag { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+/* Timeline */
+.timeline { display: grid; gap: 0; }
+.job { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.job:first-child { padding-top: 0; }
+.job:last-child { border-bottom: 0; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.when .now { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.job h3 { font-size: 19px; font-weight: 600; }
+.job .org { color: var(--accent); font-weight: 500; margin-top: 2px; }
+.job ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
+.job li::marker { color: var(--accent); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.skills h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { font-size: 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+
+/* Education + languages */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.pair h3 { font-size: 18px; font-weight: 600; }
+.pair .sub { color: var(--muted); }
+.lang { display: grid; gap: 10px; margin: 0; }
+.lang div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; flex-wrap: wrap; }
+.lang dt { font-weight: 500; }
+.lang dd { margin: 0; color: var(--muted); }
+
+/* Contact */
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: grid; gap: 24px; }
+.contact h2 { font-size: 28px; font-weight: 600; }
+.contact > p { color: var(--muted); max-width: 56ch; }
+.rows { display: grid; gap: 12px; }
+.row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.row .label { width: 80px; }
+.row .val { font-family: var(--mono); font-size: 15px; flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+.copy { font: 500 13px var(--sans); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-align: center; }
+
+@media (max-width: 760px) {
+  .wrap { padding-block: 32px 48px; gap: 56px; }
+  .hero, .pair, .skills { grid-template-columns: minmax(0, 1fr); }
+  .focus { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .contact { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="label">Information Technology · Boracay, Philippines</p>
+      <h1 style="margin-top:14px">Mark Daniel Lao</h1>
+      <p class="role">IT Officer &amp; Infrastructure Specialist</p>
+      <p class="summary">I keep hotels running on reliable technology. For over 7 years I've managed networks, servers, guest Wi-Fi, CCTV and POS systems for resorts in Boracay, and supported the people who depend on them every day.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#experience">See experience</a>
+      </div>
+    </div>
+    <aside class="console" aria-label="Quick facts">
+      <div class="console-head"><span><span class="dot"></span>status: online</span><span>mdlao@boracay</span></div>
+      <dl>
+        <dt>experience</dt><dd>7+ years</dd>
+        <dt>industry</dt><dd>Hospitality</dd>
+        <dt>current</dt><dd>Alta Vista De Boracay</dd>
+        <dt>stack</dt><dd>Windows · Ubuntu · VMs</dd>
+        <dt>automation</dt><dd>Power Automate</dd>
+        <dt>degree</dt><dd>BS IT, 2018</dd>
+      </dl>
+    </aside>
+  </header>
+
+  <section aria-labelledby="focus-h">
+    <div class="sec-head"><h2 id="focus-h">What I do</h2></div>
+    <div class="focus">
+      <article>
+        <span class="tag">LAN · Wi-Fi · TCP/IP</span>
+        <h3>Networks that stay up</h3>
+        <p>Design, maintain and troubleshoot LAN and Wi-Fi coverage across guest rooms, offices and operational areas.</p>
+      </article>
+      <article>
+        <span class="tag">Servers · VMs · Docker</span>
+        <h3>Systems and servers</h3>
+        <p>Administer and monitor Windows and Linux servers and virtual machines so core hotel systems stay reliable.</p>
+      </article>
+      <article>
+        <span class="tag">Helpdesk · Automation</span>
+        <h3>Support and efficiency</h3>
+        <p>Resolve issues for every department, keep IT assets maintained, and automate admin workflows with Power Automate.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+    <div class="timeline">
+      <article class="job">
+        <div class="when">2026 – Present<br><span class="now">Current</span></div>
+        <div>
+          <h3>IT Officer</h3>
+          <p class="org">Alta Vista De Boracay</p>
+          <ul>
+            <li>Provide technical support for hardware, software, application and system issues across hotel departments.</li>
+            <li>Manage network infrastructure, including LAN, Wi-Fi, connectivity and network equipment.</li>
+            <li>Administer and monitor servers, virtual machines and essential IT systems.</li>
+            <li>Perform preventive maintenance, system checks and IT asset management.</li>
+            <li>Prepare procurement requests and technical documentation; coordinate with suppliers and service providers.</li>
+            <li>Build workflow automations that streamline administrative processes.</li>
+            <li>Work with software vendors on troubleshooting, maintenance and issue resolution.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">2018 – 2026</div>
+        <div>
+          <h3>IT Team Leader</h3>
+          <p class="org">Henann Palm Beach Resort</p>
+          <ul>
+            <li>Led day-to-day IT support operations for all hotel departments.</li>
+            <li>Maintained and troubleshot network infrastructure, guest Wi-Fi, CCTV, POS systems and hotel IT equipment.</li>
+            <li>Ran routine preventive maintenance to minimize system interruptions.</li>
+            <li>Coordinated resolutions to technical concerns to keep hotel operations uninterrupted.</li>
+            <li>Maintained network coverage and connectivity across guest rooms and operational areas.</li>
+            <li>Guided non-technical staff through basic troubleshooting.</li>
+            <li>Supported implementation and upkeep of hotel technology systems.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">May – Oct 2018</div>
+        <div>
+          <h3>IT Support Intern</h3>
+          <p class="org">DOLE Internship Program · Metro Boracay Police Task Force</p>
+          <ul>
+            <li>Supported the task force during the Boracay Island Rehabilitation period.</li>
+            <li>Prepared presentations for monthly security updates.</li>
+            <li>Handled computer and printer maintenance and basic technical support.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="sec-head"><h2 id="skills-h">Skills</h2></div>
+    <div class="skills">
+      <div>
+        <h3>IT Infrastructure &amp; Networking</h3>
+        <ul class="chips"><li>LAN/WAN Administration</li><li>Network Troubleshooting</li><li>Wi-Fi Infrastructure</li><li>TCP/IP &amp; Connectivity</li><li>Network Equipment Configuration</li></ul>
+      </div>
+      <div>
+        <h3>Systems &amp; Server Administration</h3>
+        <ul class="chips"><li>Windows Systems Administration</li><li>Ubuntu/Linux (Intermediate)</li><li>Virtualization &amp; VM Management</li><li>Docker Fundamentals</li><li>Server Monitoring &amp; Maintenance</li></ul>
+      </div>
+      <div>
+        <h3>Technical Support &amp; Operations</h3>
+        <ul class="chips"><li>Hardware &amp; Software Troubleshooting</li><li>IT Helpdesk &amp; End-User Support</li><li>Preventive Maintenance</li><li>IT Asset &amp; Inventory Management</li><li>CCTV &amp; POS Systems</li></ul>
+      </div>
+      <div>
+        <h3>Additional</h3>
+        <ul class="chips"><li>Microsoft Power Automate</li><li>Team Coordination</li><li>Technical Problem-Solving</li><li>Vendor Coordination</li><li>IT Procurement Support</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <div class="sec-head"><h2 id="edu-h">Education &amp; Languages</h2></div>
+    <div class="pair">
+      <div>
+        <p class="label">2014 – 2018</p>
+        <h3 style="margin-top:6px">Bachelor of Science in Information Technology</h3>
+        <p class="sub">STI College Kalibo</p>
+      </div>
+      <dl class="lang">
+        <div><dt>Filipino / Tagalog</dt><dd>Fluent</dd></div>
+        <div><dt>English</dt><dd>Professional working proficiency</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let's talk</h2>
+    <p>Looking for someone to keep your systems reliable? Reach me by email or phone. References are available on request.</p>
+    <div class="rows">
+      <div class="row"><span class="label">Email</span><span class="val" id="email">laomarkdaniel009@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+      <div class="row"><span class="label">Phone</span><span class="val" id="phone">+63 939 413 4158</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
+      <div class="row"><span class="label">Based in</span><span class="val">Malay, Aklan, Philippines</span></div>
+    </div>
+  </section>
+
+  <footer>© 2026 Mark Daniel Lao</footer>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent.trim();
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+
+</body></html>
