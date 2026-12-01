@@ -97,12 +97,12 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
 <main class="wrap">
   <div class="top">
     <a class="back" href="index.html">← Mark Daniel Lao</a>
-    <span class="label">Graphic design · Motion</span>
+    <span class="label">Graphic design · Video</span>
   </div>
 
   <header class="intro">
     <h1>Artworks</h1>
-    <p>Alongside IT, I design menus, promotional posters and event graphics. Most of these pieces were made for resort restaurants, bars and events in Boracay, with a few projects for other clients.</p>
+    <p>Alongside IT, I design menus, promotional posters and event graphics, and I edit short-form videos. Most of the design pieces were made for resort restaurants, bars and events in Boracay, with a few projects for other clients.</p>
   </header>
 
   <div class="filters" role="group" aria-label="Filter artworks">
@@ -110,12 +110,12 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
     <button type="button" data-filter="drinks" aria-pressed="false">Food &amp; Drinks</button>
     <button type="button" data-filter="events" aria-pressed="false">Events</button>
     <button type="button" data-filter="community" aria-pressed="false">Health &amp; Community</button>
-    <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
+    <button type="button" data-filter="motion" aria-pressed="false">Video &amp; Motion</button>
   </div>
 
   <div class="grid" id="grid"></div>
 
-  <p class="note">All brand names and logos belong to their respective owners. Artwork shown as examples of my design work.</p>
+  <p class="note">All brand names and logos belong to their respective owners. Game footage in the video edits belongs to its publishers. Work shown as examples of my design and editing.</p>
   <footer>© 2026 Mark Daniel Lao</footer>
 </main>
 
@@ -136,6 +136,9 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
 <script>
 var WORKS = [
   { file: "fantasy-event", title: "A Festive Fantasy Parade", meta: "Animated event poster", cat: "motion events", video: true },
+  { file: "alan-wake", title: "Alan Wake in 1 Minute", meta: "Short-form video edit", cat: "motion", video: true },
+  { file: "tomb-raider", title: "Shadow of the Tomb Raider in 50 Seconds", meta: "Short-form video edit", cat: "motion", video: true },
+  { file: "death-stranding", title: "Death Stranding in 1 Minute", meta: "Short-form video edit", cat: "motion", video: true },
   { file: "love-at-first-bite", title: "Love at First Bite", meta: "Valentine's dinner promotion", cat: "events drinks" },
   { file: "aklan-oyster", title: "Aklan Oyster", meta: "Menu poster", cat: "drinks" },
   { file: "holiday-cocktails", title: "Holiday Cocktails", meta: "Seasonal drinks menu", cat: "drinks events" },
@@ -165,7 +168,7 @@ function render(filter) {
     b.type = "button"; b.className = "card";
     b.setAttribute("aria-label", "View " + w.title);
     var inner = w.video
-      ? '<video src="artworks/' + w.file + '.mp4" poster="artworks/' + w.file + '-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="badge">Video</span>'
+      ? '<img src="artworks/' + w.file + '-poster.jpg" alt="' + w.title + ', ' + w.meta.toLowerCase() + '" loading="lazy"><span class="badge">▶ Video</span>'
       : '<img src="artworks/' + w.file + '.jpg" alt="' + w.title + ', ' + w.meta.toLowerCase() + '" loading="lazy">';
     b.innerHTML = '<div class="thumb">' + inner + '</div><h3>' + w.title + '</h3><p class="meta">' + w.meta + '</p>';
     b.addEventListener("click", function () { open(i); });
