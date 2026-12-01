@@ -119,7 +119,15 @@ section { display: grid; gap: 28px; }
 .sec-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; flex-wrap: wrap; }
 .sec-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
 
-.intro-video { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.intro-video { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.sound-btn {
+  position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 99px; border: 0; cursor: pointer;
+  background: rgba(6, 12, 26, .78); color: #fff; font: 500 14px var(--sans);
+  transition: opacity .3s, transform .2s;
+}
+.sound-btn:hover { transform: scale(1.04); }
+.sound-btn svg { width: 16px; height: 16px; }
 .intro-video video { width: 100%; height: 100%; display: block; object-fit: contain; }
 
 .focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -268,7 +276,13 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
 
   <section id="intro" class="reveal" aria-labelledby="intro-h" hidden>
     <div class="sec-head"><h2 id="intro-h">Meet Mark</h2><span class="label" id="intro-len"></span></div>
-    <div class="intro-video"><video id="intro-video" controls playsinline preload="none" aria-label="Video introduction"></video></div>
+    <div class="intro-video">
+      <video id="intro-video" controls muted playsinline preload="metadata" aria-label="Video introduction"></video>
+      <button class="sound-btn" id="sound-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+        Tap for sound
+      </button>
+    </div>
   </section>
 
   <section id="about" aria-labelledby="focus-h">
@@ -349,6 +363,38 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
     $("intro-video").src = S.introVideo.file;
     if (S.introVideo.poster) $("intro-video").poster = S.introVideo.poster;
     $("intro-len").textContent = S.introVideo.length ? "Video · " + S.introVideo.length : "Video";
+
+    /* Auto-play when scrolled into view, pause when scrolled away (like social media feeds) */
+    var vid = $("intro-video"), soundBtn = $("sound-btn");
+    var userPaused = false, autoAction = false;
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vid.muted = true;
+    vid.addEventListener("pause", function () { if (!autoAction && !vid.ended) userPaused = true; autoAction = false; });
+    vid.addEventListener("play", function () { if (!autoAction) userPaused = false; autoAction = false; });
+    vid.addEventListener("volumechange", function () { soundBtn.hidden = !vid.muted; });
+    soundBtn.addEventListener("click", function () {
+      vid.muted = false; vid.volume = 1;
+      if (vid.paused) vid.play();
+      soundBtn.hidden = true;
+    });
+    if ("IntersectionObserver" in window && !reduce) {
+      soundBtn.hidden = false;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.intersectionRatio >= 0.6) {
+            if (vid.paused && !userPaused && !vid.ended) {
+              autoAction = true;
+              var pr = vid.play();
+              if (pr && pr.catch) pr.catch(function () { autoAction = false; });
+            }
+          } else if (!vid.paused) {
+            autoAction = true; vid.pause();
+          }
+        });
+      }, { threshold: [0, 0.6] }).observe(vid);
+    } else {
+      vid.muted = false;
+    }
   } else {
     var introLink = document.querySelector('.links a[href="#intro"]');
     if (introLink) introLink.parentNode.remove();
