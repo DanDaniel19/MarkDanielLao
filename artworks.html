@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Graphic design and motion work by Mark Daniel Lao: menu posters, event promotions and campaigns for resorts in Boracay.">
+<title>Artworks · Mark Daniel Lao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f3f6f6; --surface: #ffffff; --fg: #14232a; --muted: #56686f;
+  --line: #d6e0e1; --accent: #0b7a75; --accent-soft: #e0f0ee;
+  --shade: rgba(8, 18, 20, .88);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1719; --surface: #152225; --fg: #e3eced; --muted: #93a7ab;
+    --line: #26393d; --accent: #4cc9bf; --accent-soft: #173a3a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 32px 72px; display: grid; gap: 40px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.back { color: var(--accent); text-decoration: none; font-weight: 500; }
+.back:hover { text-decoration: underline; }
+
+.intro { display: grid; gap: 12px; max-width: 62ch; }
+.intro h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+.intro p { color: var(--muted); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button {
+  font: 500 14px var(--sans); padding: 7px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+}
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.card {
+  display: grid; gap: 10px; text-align: left; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: zoom-in;
+}
+.thumb {
+  position: relative; aspect-ratio: 85 / 110; border-radius: 10px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s ease; }
+.card:hover .thumb img, .card:hover .thumb video { transform: scale(1.03); }
+.badge {
+  position: absolute; left: 10px; top: 10px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px;
+  background: var(--shade); color: #fff;
+}
+.card h3 { font-size: 16px; font-weight: 600; }
+.card .meta { font-size: 14px; color: var(--muted); margin-top: -6px; }
+
+.note { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+dialog {
+  border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh;
+  width: 100vw; height: 100vh; margin: 0;
+}
+dialog::backdrop { background: var(--shade); }
+.lb { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 16px; color: #fff; }
+.lb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lb-title { font-weight: 600; }
+.lb-title span { display: block; font-weight: 400; font-size: 14px; opacity: .75; }
+.lb-media { display: flex; align-items: center; justify-content: center; min-height: 0; overflow: auto; }
+.lb-media img, .lb-media video { max-width: 100%; max-height: 100%; border-radius: 6px; }
+.lb-media.tall { align-items: flex-start; }
+.lb-media.tall img { max-height: none; width: min(100%, 560px); }
+.lb-nav { display: flex; justify-content: center; gap: 12px; }
+.lb button {
+  font: 500 14px var(--sans); padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+}
+.lb button:hover { background: rgba(255,255,255,.22); }
+
+footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .card h3 { font-size: 14px; } .card .meta { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← Mark Daniel Lao</a>
+    <span class="label">Graphic design · Motion</span>
+  </div>
+
+  <header class="intro">
+    <h1>Artworks</h1>
+    <p>Alongside IT, I design menus, promotional posters and event graphics. Most of these pieces were made for resort restaurants, bars and events in Boracay, with a few projects for other clients.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter artworks">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="drinks" aria-pressed="false">Food &amp; Drinks</button>
+    <button type="button" data-filter="events" aria-pressed="false">Events</button>
+    <button type="button" data-filter="community" aria-pressed="false">Health &amp; Community</button>
+    <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">All brand names and logos belong to their respective owners. Artwork shown as examples of my design work.</p>
+  <footer>© 2026 Mark Daniel Lao</footer>
+</main>
+
+<dialog id="lightbox" aria-label="Artwork viewer">
+  <div class="lb">
+    <div class="lb-head">
+      <p class="lb-title" id="lb-title"></p>
+      <button type="button" id="lb-close">Close</button>
+    </div>
+    <div class="lb-media" id="lb-media"></div>
+    <div class="lb-nav">
+      <button type="button" id="lb-prev">← Previous</button>
+      <button type="button" id="lb-next">Next →</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+var WORKS = [
+  { file: "fantasy-event", title: "A Festive Fantasy Parade", meta: "Animated event poster", cat: "motion events", video: true },
+  { file: "love-at-first-bite", title: "Love at First Bite", meta: "Valentine's dinner promotion", cat: "events drinks" },
+  { file: "aklan-oyster", title: "Aklan Oyster", meta: "Menu poster", cat: "drinks" },
+  { file: "holiday-cocktails", title: "Holiday Cocktails", meta: "Seasonal drinks menu", cat: "drinks events" },
+  { file: "bbq-nights", title: "BBQ Nights", meta: "Restaurant promotion", cat: "drinks events" },
+  { file: "all-day-happy-hour", title: "All Day Happy Hour", meta: "Bar promotion", cat: "drinks" },
+  { file: "signature-drinks", title: "Signature Drinks", meta: "Combined drinks menu", cat: "drinks" },
+  { file: "seabreeze-kiss-potion", title: "Seabreeze & Kiss Potion", meta: "Cocktail poster", cat: "drinks" },
+  { file: "caffe-dolce", title: "Caffe' Dolce", meta: "Drink poster", cat: "drinks" },
+  { file: "beer-bomb", title: "Beer Bomb", meta: "Drink poster", cat: "drinks" },
+  { file: "v20-cocktail", title: "V.2.0", meta: "Cocktail poster", cat: "drinks" },
+  { file: "blood-drive", title: "3rd Quarter Blood Drive", meta: "Company outreach event", cat: "community events" },
+  { file: "crossway-kidney-care", title: "Crossway Kidney Care", meta: "Dialysis center banner", cat: "community", tall: true }
+];
+
+var grid = document.getElementById("grid");
+var dlg = document.getElementById("lightbox");
+var media = document.getElementById("lb-media");
+var titleEl = document.getElementById("lb-title");
+var visible = [];
+var current = 0;
+
+function render(filter) {
+  grid.innerHTML = "";
+  visible = WORKS.filter(function (w) { return filter === "all" || w.cat.split(" ").indexOf(filter) > -1; });
+  visible.forEach(function (w, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "card";
+    b.setAttribute("aria-label", "View " + w.title);
+    var inner = w.video
+      ? '<video src="artworks/' + w.file + '.mp4" poster="artworks/' + w.file + '-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="badge">Video</span>'
+      : '<img src="artworks/' + w.file + '.jpg" alt="' + w.title + ', ' + w.meta.toLowerCase() + '" loading="lazy">';
+    b.innerHTML = '<div class="thumb">' + inner + '</div><h3>' + w.title + '</h3><p class="meta">' + w.meta + '</p>';
+    b.addEventListener("click", function () { open(i); });
+    grid.appendChild(b);
+  });
+}
+
+function show(i) {
+  current = (i + visible.length) % visible.length;
+  var w = visible[current];
+  titleEl.innerHTML = w.title + "<span>" + w.meta + "</span>";
+  media.className = "lb-media" + (w.tall ? " tall" : "");
+  media.innerHTML = w.video
+    ? '<video src="artworks/' + w.file + '.mp4" controls autoplay loop playsinline></video>'
+    : '<img src="artworks/' + w.file + '.jpg" alt="' + w.title + '">';
+  media.scrollTop = 0;
+}
+function open(i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+function close() { media.innerHTML = ""; dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
+
+document.getElementById("lb-close").addEventListener("click", close);
+document.getElementById("lb-prev").addEventListener("click", function () { show(current - 1); });
+document.getElementById("lb-next").addEventListener("click", function () { show(current + 1); });
+dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === media) close(); });
+dlg.addEventListener("close", function () { media.innerHTML = ""; });
+document.addEventListener("keydown", function (e) {
+  if (!dlg.open) return;
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+});
+
+document.querySelectorAll(".filters button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".filters button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    render(btn.dataset.filter);
+  });
+});
+
+render("all");
+</script>
+</body>
+</html>
