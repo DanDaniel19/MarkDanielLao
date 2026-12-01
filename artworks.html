@@ -182,42 +182,10 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
     grid.innerHTML = visible.map(function (w, i) {
       var img = w.video ? w.file + "-poster.jpg" : w.file + ".jpg";
       return '<button type="button" class="card" data-i="' + i + '" style="animation-delay:' + Math.min(i * 40, 400) + 'ms" aria-label="View ' + esc(w.title) + '">' +
-        '<div class="thumb">' + (w.video
-          ? '<video class="pv" src="artworks/' + esc(w.file) + '.mp4" poster="artworks/' + esc(img) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' +
-            '<img class="poster-img" src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">'
-          : '<img src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">') +
+        '<div class="thumb"><img src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">' +
         (w.video ? '<span class="badge">Video</span><span class="play" aria-hidden="true"><span></span></span>' : "") +
         "</div><h3>" + esc(w.title) + '</h3><p class="meta">' + esc(w.meta) + "</p></button>";
     }).join("");
-    watchPreviews();
-  }
-
-  /* Video previews play silently while on screen and pause when scrolled away */
-  var previewIO = null;
-  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function watchPreviews() {
-    if (previewIO) previewIO.disconnect();
-    if (!("IntersectionObserver" in window) || reduceMotion) return;
-    previewIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var v = en.target, card = v.closest(".card");
-        if (en.intersectionRatio >= 0.6 && !dlg.open) {
-          var pr = v.play();
-          if (pr && pr.catch) pr.catch(function () { card.classList.remove("playing"); });
-        } else {
-          v.pause(); card.classList.remove("playing");
-        }
-      });
-    }, { threshold: [0, 0.6] });
-    grid.querySelectorAll("video.pv").forEach(function (v) {
-      // Only hide the preview image once real video frames are showing
-      v.addEventListener("playing", function () { v.closest(".card").classList.add("playing"); });
-      v.addEventListener("pause", function () { v.closest(".card").classList.remove("playing"); });
-      previewIO.observe(v);
-    });
-  }
-  function pausePreviews() {
-    grid.querySelectorAll("video.pv").forEach(function (v) { v.pause(); v.closest(".card").classList.remove("playing"); });
   }
   grid.addEventListener("click", function (e) {
     var card = e.target.closest(".card");
@@ -235,14 +203,14 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
       : '<img src="artworks/' + esc(w.file) + '.jpg" alt="' + esc(w.title) + '">';
     media.scrollTop = 0;
   }
-  function open(i) { pausePreviews(); show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+  function open(i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
   function close() { media.innerHTML = ""; if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 
   $("lb-close").addEventListener("click", close);
   $("lb-prev").addEventListener("click", function () { show(current - 1); });
   $("lb-next").addEventListener("click", function () { show(current + 1); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === media) close(); });
-  dlg.addEventListener("close", function () { media.innerHTML = ""; watchPreviews(); });
+  dlg.addEventListener("close", function () { media.innerHTML = ""; });
   document.addEventListener("keydown", function (e) {
     if (!dlg.open) return;
     if (e.key === "ArrowLeft") show(current - 1);
