@@ -2,121 +2,136 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Graphic design and motion work by Mark Daniel Lao: menu posters, event promotions and campaigns for resorts in Boracay.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artworks · Mark Daniel Lao</title>
+<meta name="description" content="Graphic design and video work by Mark Daniel Lao: menu posters, event promotions, campaigns and short-form video edits.">
+<meta property="og:title" content="Artworks · Mark Daniel Lao">
+<meta property="og:image" content="https://dandaniel19.github.io/artworks/love-at-first-bite.jpg">
+<link rel="icon" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<script>
+  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
 <style>
 :root {
   --bg: #f3f6fb; --surface: #ffffff; --fg: #121e33; --muted: #55657d;
   --line: #d5deeb; --accent: #1d5fd1; --accent-soft: #e3ecfb;
-  --shade: rgba(6, 12, 26, .9);
+  --nav-bg: rgba(243, 246, 251, .86); --shade: rgba(6, 12, 26, .92);
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0c1424; --surface: #131e33; --fg: #e2e9f5; --muted: #93a3bd;
-    --line: #24324d; --accent: #6ea2ff; --accent-soft: #172a4d; color-scheme: dark; }
+  :root:not([data-theme="light"]) {
+    --bg: #0c1424; --surface: #131e33; --fg: #e2e9f5; --muted: #93a3bd;
+    --line: #24324d; --accent: #6ea2ff; --accent-soft: #172a4d; --nav-bg: rgba(12, 20, 36, .86); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1424; --surface: #131e33; --fg: #e2e9f5; --muted: #93a3bd;
+  --line: #24324d; --accent: #6ea2ff; --accent-soft: #172a4d; --nav-bg: rgba(12, 20, 36, .86); color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--sans); font-size: 16px; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 1100px; margin: 0 auto; padding-block: 32px 72px; display: grid; gap: 40px; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6; transition: background-color .3s, color .3s; }
+.pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 36px 72px; display: grid; gap: 36px; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.back { color: var(--accent); text-decoration: none; font-weight: 500; }
-.back:hover { text-decoration: underline; }
+.nav { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.nav-in { max-width: 1100px; margin: 0 auto; height: 60px; display: flex; align-items: center; gap: 16px; }
+.back { color: var(--fg); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.back b { font-family: var(--mono); color: var(--accent); font-weight: 500; }
+.back:hover { color: var(--accent); }
+.spacer { flex: 1; }
+.icon-btn { flex: none; width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.icon-btn svg { width: 18px; height: 18px; }
+.theme-dark-icon { display: none; }
+:root[data-theme="dark"] .theme-dark-icon { display: block; }
+:root[data-theme="dark"] .theme-light-icon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-dark-icon { display: block; }
+  :root:not([data-theme="light"]) .theme-light-icon { display: none; }
+}
 
 .intro { display: grid; gap: 12px; max-width: 62ch; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .intro h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
 .intro p { color: var(--muted); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button {
-  font: 500 14px var(--sans); padding: 7px 14px; border-radius: 99px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
-}
+.filters button { font: 500 14px var(--sans); padding: 7px 14px; border-radius: 99px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background-color .2s, color .2s, border-color .2s; }
+.filters button:hover { border-color: var(--accent); }
 .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.filters .count { opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-.card {
-  display: grid; gap: 10px; text-align: left; padding: 0; border: 0; background: none;
-  color: inherit; font: inherit; cursor: zoom-in;
-}
-.thumb {
-  position: relative; aspect-ratio: 85 / 110; border-radius: 10px; overflow: hidden;
-  background: var(--surface); border: 1px solid var(--line);
-}
-.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s ease; }
-.card:hover .thumb img, .card:hover .thumb video { transform: scale(1.03); }
-.badge {
-  position: absolute; left: 10px; top: 10px; font-family: var(--mono); font-size: 11px;
-  letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px;
-  background: var(--shade); color: #fff;
-}
+.card { display: grid; gap: 10px; text-align: left; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: zoom-in; }
+.anim .card { animation: pop .5s ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.thumb { position: relative; aspect-ratio: 85 / 110; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: box-shadow .3s, border-color .3s; }
+.card:hover .thumb { border-color: var(--accent); box-shadow: 0 12px 28px rgba(29, 95, 209, .18); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s ease; }
+.card:hover .thumb img { transform: scale(1.04); }
+.badge { position: absolute; left: 10px; top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--shade); color: #fff; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; }
+.play span { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: transform .25s; }
+.play span::after { content: ""; border-left: 16px solid #1d5fd1; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.card:hover .play span { transform: scale(1.1); }
 .card h3 { font-size: 16px; font-weight: 600; }
 .card .meta { font-size: 14px; color: var(--muted); margin-top: -6px; }
-
 .note { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
 
-dialog {
-  border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh;
-  width: 100vw; height: 100vh; margin: 0;
-}
+dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; }
 dialog::backdrop { background: var(--shade); }
-.lb { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 16px; color: #fff; }
+.lb { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); color: #fff; }
 .lb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.lb-title { font-weight: 600; }
+.lb-title { font-weight: 600; min-width: 0; }
 .lb-title span { display: block; font-weight: 400; font-size: 14px; opacity: .75; }
 .lb-media { display: flex; align-items: center; justify-content: center; min-height: 0; overflow: auto; }
 .lb-media img, .lb-media video { max-width: 100%; max-height: 100%; border-radius: 6px; }
+.anim .lb-media > * { animation: zoom .3s ease both; }
+@keyframes zoom { from { opacity: 0; transform: scale(.96); } }
 .lb-media.tall { align-items: flex-start; }
 .lb-media.tall img { max-height: none; width: min(100%, 560px); }
-.lb-nav { display: flex; justify-content: center; gap: 12px; }
-.lb button {
-  font: 500 14px var(--sans); padding: 8px 16px; border-radius: 8px; cursor: pointer;
-  background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
-}
+.lb-nav { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.lb-count { font-family: var(--mono); font-size: 13px; opacity: .75; min-width: 56px; text-align: center; }
+.lb button { font: 500 14px var(--sans); padding: 8px 16px; border-radius: 8px; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); }
 .lb button:hover { background: rgba(255,255,255,.22); }
 
 footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-align: center; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .card h3 { font-size: 14px; } .card .meta { font-size: 12px; } }
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .card h3 { font-size: 14px; } .card .meta { font-size: 12px; } .play span { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="top">
-    <a class="back" href="index.html">← Mark Daniel Lao</a>
-    <span class="label">Graphic design · Video</span>
+<nav class="nav pad" aria-label="Main">
+  <div class="nav-in">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> <b>MDL</b> <span id="back-name"></span></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+      <svg class="theme-light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
+</nav>
 
+<main class="wrap pad">
   <header class="intro">
+    <span class="label">Graphic design · Video</span>
     <h1>Artworks</h1>
     <p>Alongside IT, I design menus, promotional posters and event graphics, and I edit short-form videos. Most of the design pieces were made for resort restaurants, bars and events in Boracay, with a few projects for other clients.</p>
   </header>
 
-  <div class="filters" role="group" aria-label="Filter artworks">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="drinks" aria-pressed="false">Food &amp; Drinks</button>
-    <button type="button" data-filter="events" aria-pressed="false">Events</button>
-    <button type="button" data-filter="community" aria-pressed="false">Health &amp; Community</button>
-    <button type="button" data-filter="motion" aria-pressed="false">Video &amp; Motion</button>
-  </div>
-
+  <div class="filters" id="filters" role="group" aria-label="Filter artworks"></div>
   <div class="grid" id="grid"></div>
 
   <p class="note">All brand names and logos belong to their respective owners. Game footage in the video edits belongs to its publishers. Work shown as examples of my design and editing.</p>
-  <footer>© 2026 Mark Daniel Lao</footer>
+  <footer id="footer"></footer>
 </main>
 
 <dialog id="lightbox" aria-label="Artwork viewer">
@@ -128,87 +143,101 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
     <div class="lb-media" id="lb-media"></div>
     <div class="lb-nav">
       <button type="button" id="lb-prev">← Previous</button>
+      <span class="lb-count" id="lb-count"></span>
       <button type="button" id="lb-next">Next →</button>
     </div>
   </div>
 </dialog>
 
+<script src="content.js"></script>
 <script>
-var WORKS = [
-  { file: "fantasy-event", title: "A Festive Fantasy Parade", meta: "Animated event poster", cat: "motion events", video: true },
-  { file: "alan-wake", title: "Alan Wake in 1 Minute", meta: "Short-form video edit", cat: "motion", video: true },
-  { file: "tomb-raider", title: "Shadow of the Tomb Raider in 50 Seconds", meta: "Short-form video edit", cat: "motion", video: true },
-  { file: "death-stranding", title: "Death Stranding in 1 Minute", meta: "Short-form video edit", cat: "motion", video: true },
-  { file: "love-at-first-bite", title: "Love at First Bite", meta: "Valentine's dinner promotion", cat: "events drinks" },
-  { file: "aklan-oyster", title: "Aklan Oyster", meta: "Menu poster", cat: "drinks" },
-  { file: "holiday-cocktails", title: "Holiday Cocktails", meta: "Seasonal drinks menu", cat: "drinks events" },
-  { file: "bbq-nights", title: "BBQ Nights", meta: "Restaurant promotion", cat: "drinks events" },
-  { file: "all-day-happy-hour", title: "All Day Happy Hour", meta: "Bar promotion", cat: "drinks" },
-  { file: "signature-drinks", title: "Signature Drinks", meta: "Combined drinks menu", cat: "drinks" },
-  { file: "seabreeze-kiss-potion", title: "Seabreeze & Kiss Potion", meta: "Cocktail poster", cat: "drinks" },
-  { file: "caffe-dolce", title: "Caffe' Dolce", meta: "Drink poster", cat: "drinks" },
-  { file: "beer-bomb", title: "Beer Bomb", meta: "Drink poster", cat: "drinks" },
-  { file: "v20-cocktail", title: "V.2.0", meta: "Cocktail poster", cat: "drinks" },
-  { file: "blood-drive", title: "3rd Quarter Blood Drive", meta: "Company outreach event", cat: "community events" },
-  { file: "crossway-kidney-care", title: "Crossway Kidney Care", meta: "Dialysis center banner", cat: "community", tall: true }
-];
+(function () {
+  var S = window.SITE || {};
+  var WORKS = S.artworks || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var has = function (w, cat) { return cat === "all" || (w.cat || "").split(" ").indexOf(cat) > -1; };
 
-var grid = document.getElementById("grid");
-var dlg = document.getElementById("lightbox");
-var media = document.getElementById("lb-media");
-var titleEl = document.getElementById("lb-title");
-var visible = [];
-var current = 0;
+  $("back-name").textContent = S.name || "";
+  $("footer").textContent = "© " + new Date().getFullYear() + " " + (S.name || "");
 
-function render(filter) {
-  grid.innerHTML = "";
-  visible = WORKS.filter(function (w) { return filter === "all" || w.cat.split(" ").indexOf(filter) > -1; });
-  visible.forEach(function (w, i) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "card";
-    b.setAttribute("aria-label", "View " + w.title);
-    var inner = w.video
-      ? '<img src="artworks/' + w.file + '-poster.jpg" alt="' + w.title + ', ' + w.meta.toLowerCase() + '" loading="lazy"><span class="badge">▶ Video</span>'
-      : '<img src="artworks/' + w.file + '.jpg" alt="' + w.title + ', ' + w.meta.toLowerCase() + '" loading="lazy">';
-    b.innerHTML = '<div class="thumb">' + inner + '</div><h3>' + w.title + '</h3><p class="meta">' + w.meta + '</p>';
-    b.addEventListener("click", function () { open(i); });
-    grid.appendChild(b);
+  /* Filters (built from content.js, with counts) */
+  var filters = [["all", "All"]].concat(S.artworkFilters || []);
+  $("filters").innerHTML = filters.map(function (f, i) {
+    var n = WORKS.filter(function (w) { return has(w, f[0]); }).length;
+    return '<button type="button" data-filter="' + esc(f[0]) + '" aria-pressed="' + (i === 0) + '">' + esc(f[1]) + '<span class="count">' + n + "</span></button>";
+  }).join("");
+
+  var grid = $("grid"), dlg = $("lightbox"), media = $("lb-media");
+  var visible = [], current = 0;
+
+  function render(filter) {
+    visible = WORKS.filter(function (w) { return has(w, filter); });
+    grid.innerHTML = visible.map(function (w, i) {
+      var img = w.video ? w.file + "-poster.jpg" : w.file + ".jpg";
+      return '<button type="button" class="card" data-i="' + i + '" style="animation-delay:' + Math.min(i * 40, 400) + 'ms" aria-label="View ' + esc(w.title) + '">' +
+        '<div class="thumb"><img src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">' +
+        (w.video ? '<span class="badge">Video</span><span class="play" aria-hidden="true"><span></span></span>' : "") +
+        "</div><h3>" + esc(w.title) + '</h3><p class="meta">' + esc(w.meta) + "</p></button>";
+    }).join("");
+  }
+  grid.addEventListener("click", function (e) {
+    var card = e.target.closest(".card");
+    if (card) open(+card.dataset.i);
   });
-}
 
-function show(i) {
-  current = (i + visible.length) % visible.length;
-  var w = visible[current];
-  titleEl.innerHTML = w.title + "<span>" + w.meta + "</span>";
-  media.className = "lb-media" + (w.tall ? " tall" : "");
-  media.innerHTML = w.video
-    ? '<video src="artworks/' + w.file + '.mp4" controls autoplay loop playsinline></video>'
-    : '<img src="artworks/' + w.file + '.jpg" alt="' + w.title + '">';
-  media.scrollTop = 0;
-}
-function open(i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
-function close() { media.innerHTML = ""; dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
+  function show(i) {
+    current = (i + visible.length) % visible.length;
+    var w = visible[current];
+    $("lb-title").innerHTML = esc(w.title) + "<span>" + esc(w.meta) + "</span>";
+    $("lb-count").textContent = (current + 1) + " / " + visible.length;
+    media.className = "lb-media" + (w.tall ? " tall" : "");
+    media.innerHTML = w.video
+      ? '<video src="artworks/' + esc(w.file) + '.mp4" poster="artworks/' + esc(w.file) + '-poster.jpg" controls autoplay playsinline></video>'
+      : '<img src="artworks/' + esc(w.file) + '.jpg" alt="' + esc(w.title) + '">';
+    media.scrollTop = 0;
+  }
+  function open(i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+  function close() { media.innerHTML = ""; if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 
-document.getElementById("lb-close").addEventListener("click", close);
-document.getElementById("lb-prev").addEventListener("click", function () { show(current - 1); });
-document.getElementById("lb-next").addEventListener("click", function () { show(current + 1); });
-dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === media) close(); });
-dlg.addEventListener("close", function () { media.innerHTML = ""; });
-document.addEventListener("keydown", function (e) {
-  if (!dlg.open) return;
-  if (e.key === "ArrowLeft") show(current - 1);
-  if (e.key === "ArrowRight") show(current + 1);
-});
+  $("lb-close").addEventListener("click", close);
+  $("lb-prev").addEventListener("click", function () { show(current - 1); });
+  $("lb-next").addEventListener("click", function () { show(current + 1); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === media) close(); });
+  dlg.addEventListener("close", function () { media.innerHTML = ""; });
+  document.addEventListener("keydown", function (e) {
+    if (!dlg.open) return;
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  // Swipe left/right on phones
+  var sx = null;
+  media.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  media.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
 
-document.querySelectorAll(".filters button").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    document.querySelectorAll(".filters button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
-    btn.setAttribute("aria-pressed", "true");
+  $("filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    document.querySelectorAll("#filters button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === btn)); });
     render(btn.dataset.filter);
   });
-});
 
-render("all");
+  /* Light / dark mode */
+  var root = document.documentElement;
+  $("theme-btn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  render("all");
+})();
 </script>
 </body>
 </html>
