@@ -77,6 +77,9 @@ p { margin: 0; }
 .card:hover .thumb { border-color: var(--accent); box-shadow: 0 12px 28px rgba(29, 95, 209, .18); }
 .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s ease; }
 .card:hover .thumb img, .card:hover .thumb video { transform: scale(1.04); }
+.thumb .poster-img { position: absolute; inset: 0; z-index: 1; transition: opacity .4s, transform .4s ease; }
+.card.playing .poster-img { opacity: 0; }
+.badge, .play { z-index: 2; }
 .play { transition: opacity .3s; }
 .card.playing .play { opacity: 0; }
 .card.playing:hover .play { opacity: 1; }
@@ -180,7 +183,8 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
       var img = w.video ? w.file + "-poster.jpg" : w.file + ".jpg";
       return '<button type="button" class="card" data-i="' + i + '" style="animation-delay:' + Math.min(i * 40, 400) + 'ms" aria-label="View ' + esc(w.title) + '">' +
         '<div class="thumb">' + (w.video
-          ? '<video class="pv" src="artworks/' + esc(w.file) + '.mp4" poster="artworks/' + esc(img) + '" muted loop playsinline preload="none" aria-label="' + esc(w.title) + ' preview"></video>'
+          ? '<video class="pv" src="artworks/' + esc(w.file) + '.mp4" poster="artworks/' + esc(img) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' +
+            '<img class="poster-img" src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">'
           : '<img src="artworks/' + esc(img) + '" alt="' + esc(w.title + ", " + w.meta) + '" loading="lazy">') +
         (w.video ? '<span class="badge">Video</span><span class="play" aria-hidden="true"><span></span></span>' : "") +
         "</div><h3>" + esc(w.title) + '</h3><p class="meta">' + esc(w.meta) + "</p></button>";
@@ -199,13 +203,18 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
         var v = en.target, card = v.closest(".card");
         if (en.intersectionRatio >= 0.6 && !dlg.open) {
           var pr = v.play();
-          if (pr && pr.then) pr.then(function () { card.classList.add("playing"); }, function () {});
+          if (pr && pr.catch) pr.catch(function () { card.classList.remove("playing"); });
         } else {
           v.pause(); card.classList.remove("playing");
         }
       });
     }, { threshold: [0, 0.6] });
-    grid.querySelectorAll("video.pv").forEach(function (v) { previewIO.observe(v); });
+    grid.querySelectorAll("video.pv").forEach(function (v) {
+      // Only hide the preview image once real video frames are showing
+      v.addEventListener("playing", function () { v.closest(".card").classList.add("playing"); });
+      v.addEventListener("pause", function () { v.closest(".card").classList.remove("playing"); });
+      previewIO.observe(v);
+    });
   }
   function pausePreviews() {
     grid.querySelectorAll("video.pv").forEach(function (v) { v.pause(); v.closest(".card").classList.remove("playing"); });
