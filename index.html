@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mark Daniel Lao, IT Officer specializing in hospitality IT infrastructure in Boracay, Philippines.">
+<meta property="og:title" content="Mark Daniel Lao · IT Officer">
+<meta property="og:description" content="IT infrastructure, networking and systems support for hospitality, plus graphic design work.">
+<meta property="og:image" content="https://dandaniel19.github.io/profile.jpg">
+<meta property="og:url" content="https://dandaniel19.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="profile.jpg">
 <title>Mark Daniel Lao</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -117,6 +124,9 @@ section { display: grid; gap: 28px; }
 .lang dt { font-weight: 500; }
 .lang dd { margin: 0; color: var(--muted); }
 
+.avatar { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgba(11, 122, 117, .15); }
+@media (max-width: 760px) { .avatar { width: 96px; height: 96px; } }
+
 /* Creative teaser */
 .art-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .art-strip a { display: block; aspect-ratio: 85 / 110; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
@@ -153,6 +163,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--mono); text-al
 <main class="wrap">
   <header class="hero">
     <div>
+      <img class="avatar" src="profile.jpg" alt="Portrait of Mark Daniel Lao" width="112" height="112">
       <p class="label">Information Technology · Boracay, Philippines</p>
       <h1 style="margin-top:14px">Mark Daniel Lao</h1>
       <p class="role">IT Officer &amp; Infrastructure Specialist</p>
